@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.screen {
+    text-align: center;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Character Selection */
+#character-selection h1 {
+    color: white;
+    font-size: 3em;
+    margin-bottom: 50px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.character-options {
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+}
+
+.character-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.character-card:hover {
+    transform: translateY(-10px);
+}
+
+.character-preview {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    border-radius: 10px;
+    border: 3px solid #333;
+}
+
+.tal-preview {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.justas-preview {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.character-card h2 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 1.8em;
+}
+
+.select-btn, #start-level-btn, #next-level-btn, #restart-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.select-btn:hover, #start-level-btn:hover, #next-level-btn:hover, #restart-btn:hover {
+    background: #764ba2;
+    transform: scale(1.05);
+}
+
+/* Level Intro */
+#level-intro {
+    color: white;
+}
+
+#level-intro h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+#level-intro p {
+    font-size: 1.5em;
+    margin-bottom: 40px;
+}
+
+/* Game Container */
+#game-container {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+}
+
+#game-hud {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background: #333;
+    color: white;
+    border-radius: 10px 10px 0 0;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+#game-canvas {
+    display: block;
+    background: #87CEEB;
+    border: 3px solid #333;
+}
+
+#game-controls {
+    padding: 10px;
+    background: #f0f0f0;
+    border-radius: 0 0 10px 10px;
+    color: #666;
+}
+
+/* Game Over */
+#game-over {
+    color: white;
+}
+
+#game-over h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+#game-over p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+}
+
+#game-over button {
+    margin: 0 10px;
+}

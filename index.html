@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tal & Justas Adventure Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Character Selection Screen -->
+    <div id="character-selection" class="screen">
+        <h1>Choose Your Character</h1>
+        <div class="character-options">
+            <div class="character-card" data-character="tal">
+                <div class="character-preview tal-preview"></div>
+                <h2>Tal</h2>
+                <button class="select-btn">Select Tal</button>
+            </div>
+            <div class="character-card" data-character="justas">
+                <div class="character-preview justas-preview"></div>
+                <h2>Justas</h2>
+                <button class="select-btn">Select Justas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Intro Screen -->
+    <div id="level-intro" class="screen hidden">
+        <h1 id="level-title">Level 1: The Office</h1>
+        <p id="level-description">Avoid the annoying colleagues and reach the exit!</p>
+        <button id="start-level-btn">Start Level</button>
+    </div>
+
+    <!-- Game Canvas -->
+    <div id="game-container" class="screen hidden">
+        <div id="game-hud">
+            <div id="player-name"></div>
+            <div id="level-info">Level 1: Office</div>
+            <div id="lives">Lives: ❤️❤️❤️</div>
+        </div>
+        <canvas id="game-canvas"></canvas>
+        <div id="game-controls">
+            <p>Arrow Keys: Move | Spacebar: Jump | Shift: Run</p>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over" class="screen hidden">
+        <h1 id="game-over-title">Level Complete!</h1>
+        <p id="game-over-message"></p>
+        <button id="next-level-btn">Next Level</button>
+        <button id="restart-btn">Play Again</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
