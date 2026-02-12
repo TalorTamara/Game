@@ -57,20 +57,20 @@ const CONFIG = {
         easy: {
             name: 'Marketing Operations',
             maxObjects: 2,
-            spawnRate: 3000,
-            objectVisibility: 3000
+            spawnRate: 1400,
+            objectVisibility: 1200
         },
         normal: {
             name: 'Finance',
             maxObjects: 3,
-            spawnRate: 2000,
-            objectVisibility: 2000
+            spawnRate: 1100,
+            objectVisibility: 900
         },
         hard: {
             name: 'TAD',
             maxObjects: 5,
-            spawnRate: 1200,
-            objectVisibility: 1500
+            spawnRate: 800,
+            objectVisibility: 600
         }
     },
     scoring: {
@@ -80,46 +80,100 @@ const CONFIG = {
     },
     dialogues: {
         employee: [
-            "Did you get my memo?",
-            "We need to talk about TPS reports",
-            "Can you work this weekend?",
-            "Synergy!",
-            "Let's circle back on this"
+            "Justas!?",
+            "Again Out of Office?? damn Justas",
+            "Did you get the ticket I sent?",
+            "What happened to the code?? ",
+            "Team event!",
+            "Meeting at 5pm!",
+            "Can you review my design?",
+            "I need that report by EOD",
+            "Did you see the email I sent?",
+            "Can you help me with this bug?",
+            "Coffee break in 10 minutes!",
+            "Let's have a quick sync",
+            "Can you cover for me in the meeting?",
+            "I think we should pivot our strategy",
+            "Let's take this offline", 
+            "Can you share the document with me?",
+            "I have a question about the project",
+            "Can you explain this code to me?",
+            "Let's brainstorm some ideas",
+            "I need your input on this task"
         ],
         canteen_worker: [
-            "Soup or salad?",
-            "We're out of coffee",
-            "No substitutions!",
-            "Cash only!",
-            "That'll be $15"
+            "Chicken or Vegan?",
+            "No dessert today!",
+            "No second lunch!",
+            "Today's special is... bread!",
+            "Coffee machine is broken!",
+            "No midday snacks today!",
+            "Salad bar is closed!",
+            "Soup of the day is... water!",
+            "No more pizza slices!",
+            "Fridge is empty!", 
         ],
         receptionist: [
-            "Please hold",
-            "I'll transfer you",
-            "He's in a meeting",
-            "Sign here please",
-            "Take a number"
+            "We are out of visitor badges",
+            "No ice today, sorry",
+            "The elevator is out of order",
+            "The CEO is in a meeting",
+            "Can I help you with something?",
+            "Coffee machine is down, sorry!",
+            "The conference room is booked",
+            "The office is on lockdown",
+            "The fire drill is in 5 minutes",
+            "The IT department is on strike",
+            "The HR department is on vacation",
+            "An item has been found! Is this yours?"
         ],
         guest: [
-            "Where's the bathroom?",
-            "I have an appointment",
-            "This WiFi is slow",
+            "Excuse me, where's the bathroom?",
+            "I have an appointment with the CEO",
+            "This WiFi is sooo slow",
             "Can I get a visitor pass?",
-            "I'm here for the interview"
+            "I'm here for the interview. Can you give me any tips?",
+            "Is there a cafeteria nearby?",
+            "Can I get a tour of the office?"
         ],
         it_employee: [
             "Have you tried turning it off?",
             "Clear your cache",
-            "That's a feature, not a bug",
-            "Update your drivers",
-            "Submit a ticket"
+            "Submit a ticket",
+            "Have you tried using Internet Explorer?",
+            "It's not a bug, it's an undocumented feature",
+            "The server is down again",
+            "Have you tried unplugging it and plugging it back in?", 
+            "Oh, you need access to that? Let me check with the admin",
+            "The network is really slow today, sorry about that!",
+            "I think the issue is with your computer, not the server",
+            "The IT department is currently experiencing high volume, please hold",
+            "I think you might have a virus, let me run a scan on your computer",
+            "You need a new laptop again? That's the third one this year!",
+            "Sorry, we need your manager's approval for a phone", 
+            "Went to a sick techno party last night, can't come to work today!"
         ],
         boss: [
-            "INCREASE PRODUCTIVITY!",
-            "NO EXCUSES!",
-            "QUARTERLY TARGETS!",
-            "SYNERGY INTENSIFIES!",
-            "LEVERAGE THE BLOCKCHAIN!"
+            "No budget for that, Justas. Focus on your core tasks!",
+            "I need those reports on my desk by 5pm, Justas!",
+            "Remember, we're a family here at the company!",
+            "I expect nothing but excellence from you, Justas!",
+            "Let's circle back on that later, Justas.",
+            "I want to see more initiative from you, Justas!",
+            "Don't forget to update Workbook, Justas!",
+            "Let's talk about your attendance in the office, Justas",
+            "We need to discuss your performance, Justas!",
+            "Your out-of-office days are adding up, Justas!",
+            "I need you to lead the next project, Justas!",
+            "Remember, Justas, the company comes first!",
+            "I want to see more engagement from you in meetings, Justas!",
+            "Let's schedule a one-on-one to discuss your career path, Justas!",
+            "I need you to set a better example for the team, Justas!",
+            "Justas, your dedication to the company is commendable!",
+            "1:1 meeting at 5PM! Be there on time, Justas!",
+            "Justas, I've noticed your productivity has been slipping lately.",
+            "We need to talk about your commitment to the team, Justas.",
+            "Justas, your recent performance reviews have been underwhelming."
         ]
     }
 };
