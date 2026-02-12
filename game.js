@@ -2,65 +2,80 @@
 const gameState = {
     selectedCharacter: null,
     currentLevel: 1,
-    lives: 3,
-    isRunning: false
+    lives: 5,
+    isRunning: false,
+    score: 0
 };
 
-// Level configurations
+// Camera
+const camera = {
+    x: 0,
+    maxX: 1600 // 3 screens wide (800 * 3 = 2400) - 800 = 1600 max camera position
+};
+
+// Level configurations (3 screens wide = 2400px)
 const levels = {
     1: {
         name: "The Office",
         description: "Avoid the annoying colleagues and reach the exit!",
         backgroundColor: "#f0f0f0",
-        platforms: [
-            { x: 0, y: 550, width: 800, height: 50 }, // Ground
-            { x: 200, y: 450, width: 150, height: 20 }, // Platform 1
-            { x: 450, y: 350, width: 150, height: 20 }, // Platform 2
-            { x: 150, y: 250, width: 120, height: 20 }, // Platform 3
-            { x: 500, y: 150, width: 150, height: 20 }  // Platform 4
+        width: 2400,
+        groundY: 550,
+        // Static obstacles (placed in world)
+        staticObstacles: [
+            { x: 400, y: 490, width: 40, height: 60, type: "colleague", message: "Can you help me with Excel?", health: 2 },
+            { x: 900, y: 490, width: 40, height: 60, type: "colleague", message: "Did you get my email?", health: 2 },
+            { x: 1400, y: 490, width: 40, height: 60, type: "colleague", message: "Working hard or hardly working?", health: 2 },
+            { x: 1800, y: 490, width: 40, height: 60, type: "colleague", message: "Can we have a quick chat?", health: 2 }
         ],
-        obstacles: [
-            { x: 300, y: 490, width: 40, height: 60, type: "colleague", message: "Can you help me with Excel?" },
-            { x: 500, y: 290, width: 40, height: 60, type: "colleague", message: "Did you get my email?" },
-            { x: 650, y: 90, width: 40, height: 60, type: "colleague", message: "Working hard or hardly working?" }
+        // Dynamic obstacles spawn configuration
+        dynamicSpawns: [
+            { x: 600, type: "dropping", delay: 2000 },
+            { x: 1100, type: "popping", delay: 3000 },
+            { x: 1600, type: "dropping", delay: 2500 },
+            { x: 2000, type: "popping", delay: 1500 }
         ],
-        exit: { x: 720, y: 80, width: 50, height: 70 }
+        exit: { x: 2300, y: 480, width: 50, height: 70 }
     },
     2: {
         name: "The Gym",
         description: "Dodge the overly enthusiastic gym staff!",
         backgroundColor: "#2c3e50",
-        platforms: [
-            { x: 0, y: 550, width: 800, height: 50 },
-            { x: 150, y: 450, width: 120, height: 20 },
-            { x: 400, y: 350, width: 150, height: 20 },
-            { x: 250, y: 250, width: 100, height: 20 },
-            { x: 550, y: 200, width: 150, height: 20 }
+        width: 2400,
+        groundY: 550,
+        staticObstacles: [
+            { x: 500, y: 490, width: 40, height: 60, type: "trainer", message: "JUST ONE MORE REP!!!", health: 3 },
+            { x: 1000, y: 490, width: 40, height: 60, type: "trainer", message: "You call that a squat?", health: 3 },
+            { x: 1500, y: 490, width: 40, height: 60, type: "trainer", message: "NO PAIN NO GAIN!", health: 3 },
+            { x: 1900, y: 490, width: 40, height: 60, type: "trainer", message: "FEEL THE BURN!", health: 3 }
         ],
-        obstacles: [
-            { x: 250, y: 490, width: 40, height: 60, type: "trainer", message: "JUST ONE MORE REP!!!" },
-            { x: 450, y: 290, width: 40, height: 60, type: "trainer", message: "You call that a squat?" },
-            { x: 600, y: 140, width: 40, height: 60, type: "trainer", message: "NO PAIN NO GAIN!" }
+        dynamicSpawns: [
+            { x: 700, type: "dropping", delay: 1800 },
+            { x: 1200, type: "popping", delay: 2200 },
+            { x: 1700, type: "dropping", delay: 2000 },
+            { x: 2100, type: "popping", delay: 1600 }
         ],
-        exit: { x: 720, y: 130, width: 50, height: 70 }
+        exit: { x: 2300, y: 480, width: 50, height: 70 }
     },
     3: {
         name: "The Supermarket",
         description: "Help! The grandparents need assistance everywhere!",
         backgroundColor: "#ecf0f1",
-        platforms: [
-            { x: 0, y: 550, width: 800, height: 50 },
-            { x: 100, y: 450, width: 150, height: 20 },
-            { x: 350, y: 350, width: 120, height: 20 },
-            { x: 200, y: 250, width: 130, height: 20 },
-            { x: 500, y: 180, width: 150, height: 20 }
+        width: 2400,
+        groundY: 550,
+        staticObstacles: [
+            { x: 450, y: 490, width: 40, height: 60, type: "grandparent", message: "Dear, where are the tomatoes?", health: 1 },
+            { x: 950, y: 490, width: 40, height: 60, type: "grandparent", message: "Can you reach that for me?", health: 1 },
+            { x: 1450, y: 490, width: 40, height: 60, type: "grandparent", message: "Is this on sale?", health: 1 },
+            { x: 1850, y: 490, width: 40, height: 60, type: "grandparent", message: "I can't find my glasses!", health: 1 }
         ],
-        obstacles: [
-            { x: 350, y: 490, width: 40, height: 60, type: "grandparent", message: "Dear, where are the tomatoes?" },
-            { x: 400, y: 290, width: 40, height: 60, type: "grandparent", message: "Can you reach that for me?" },
-            { x: 550, y: 120, width: 40, height: 60, type: "grandparent", message: "Is this on sale?" }
+        dynamicSpawns: [
+            { x: 650, type: "popping", delay: 2000 },
+            { x: 1150, type: "dropping", delay: 2500 },
+            { x: 1650, type: "popping", delay: 1800 },
+            { x: 2050, type: "dropping", delay: 2200 }
         ],
-        exit: { x: 720, y: 110, width: 50, height: 70 }
+        exit: { x: 2300, y: 480, width: 50, height: 70 }
     }
 };
 
@@ -72,33 +87,48 @@ canvas.height = 600;
 
 // Player object
 const player = {
-    x: 50,
-    y: 400,
+    x: 100,
+    y: 500,
     width: 40,
     height: 50,
     velocityX: 0,
     velocityY: 0,
     speed: 5,
-    runSpeed: 8,
-    jumpPower: 15,
+    runSpeed: 9,
+    jumpPower: 16,
     isJumping: false,
-    onGround: false,
-    color: '#f093fb' // Default color, will change based on character
+    isDucking: false,
+    onGround: true,
+    color: '#f093fb',
+    duckedHeight: 25
 };
 
 // Physics
-const gravity = 0.6;
+const gravity = 0.7;
 
 // Controls
 const keys = {
     left: false,
     right: false,
     jump: false,
+    duck: false,
+    shoot: false,
     run: false
 };
 
+// Bullets
+let bullets = [];
+const bulletSpeed = 12;
+
+// Active obstacles
+let activeObstacles = [];
+let obstacleWarnings = [];
+
 // Speech bubbles
 let activeBubbles = [];
+
+// Spawned obstacles tracker
+let spawnedObstacles = new Set();
 
 // Character Selection
 document.querySelectorAll('.select-btn').forEach(btn => {
@@ -112,17 +142,14 @@ document.querySelectorAll('.select-btn').forEach(btn => {
 function selectCharacter(character) {
     gameState.selectedCharacter = character;
     
-    // Set player color based on character
     if (character === 'tal') {
         player.color = '#f093fb';
     } else {
         player.color = '#4facfe';
     }
     
-    // Update HUD
     document.getElementById('player-name').textContent = `Playing as: ${character.charAt(0).toUpperCase() + character.slice(1)}`;
     
-    // Show level intro
     showLevelIntro(1);
 }
 
@@ -131,7 +158,6 @@ function showLevelIntro(levelNum) {
     document.getElementById('level-title').textContent = `Level ${levelNum}: ${level.name}`;
     document.getElementById('level-description').textContent = level.description;
     
-    // Hide character selection, show level intro
     document.getElementById('character-selection').classList.add('hidden');
     document.getElementById('level-intro').classList.remove('hidden');
 }
@@ -145,25 +171,44 @@ document.getElementById('start-level-btn').addEventListener('click', () => {
 
 function startGame() {
     gameState.isRunning = true;
-    resetPlayer();
+    resetLevel();
     gameLoop();
 }
 
-function resetPlayer() {
-    player.x = 50;
-    player.y = 400;
+function resetLevel() {
+    camera.x = 0;
+    player.x = 100;
+    player.y = 500;
     player.velocityX = 0;
     player.velocityY = 0;
     player.isJumping = false;
+    player.isDucking = false;
+    bullets = [];
+    activeObstacles = [];
+    obstacleWarnings = [];
+    activeBubbles = [];
+    spawnedObstacles.clear();
+    
+    // Copy static obstacles
+    const currentLevel = levels[gameState.currentLevel];
+    activeObstacles = JSON.parse(JSON.stringify(currentLevel.staticObstacles));
 }
 
 // Keyboard controls
 document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') keys.left = true;
     if (e.key === 'ArrowRight') keys.right = true;
-    if (e.key === ' ') {
+    if (e.key === 'ArrowUp' || e.key === ' ') {
         e.preventDefault();
         keys.jump = true;
+    }
+    if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        keys.duck = true;
+    }
+    if (e.key === 'x' || e.key === 'X') {
+        e.preventDefault();
+        keys.shoot = true;
     }
     if (e.key === 'Shift') keys.run = true;
 });
@@ -171,11 +216,16 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('keyup', (e) => {
     if (e.key === 'ArrowLeft') keys.left = false;
     if (e.key === 'ArrowRight') keys.right = false;
-    if (e.key === ' ') keys.jump = false;
+    if (e.key === 'ArrowUp' || e.key === ' ') keys.jump = false;
+    if (e.key === 'ArrowDown') keys.duck = false;
+    if (e.key === 'x' || e.key === 'X') keys.shoot = false;
     if (e.key === 'Shift') keys.run = false;
 });
 
 // Game Loop
+let lastShootTime = 0;
+const shootCooldown = 300; // milliseconds
+
 function gameLoop() {
     if (!gameState.isRunning) return;
     
@@ -186,6 +236,16 @@ function gameLoop() {
 
 function update() {
     const currentLevel = levels[gameState.currentLevel];
+    const currentTime = Date.now();
+    
+    // Ducking
+    if (keys.duck && player.onGround) {
+        player.isDucking = true;
+        player.height = player.duckedHeight;
+    } else {
+        player.isDucking = false;
+        player.height = 50;
+    }
     
     // Horizontal movement
     const currentSpeed = keys.run ? player.runSpeed : player.speed;
@@ -200,12 +260,19 @@ function update() {
     
     player.x += player.velocityX;
     
-    // Keep player in bounds
+    // Keep player in world bounds
     if (player.x < 0) player.x = 0;
-    if (player.x + player.width > canvas.width) player.x = canvas.width - player.width;
+    if (player.x + player.width > currentLevel.width) {
+        player.x = currentLevel.width - player.width;
+    }
+    
+    // Update camera to follow player
+    camera.x = player.x - canvas.width / 3;
+    if (camera.x < 0) camera.x = 0;
+    if (camera.x > camera.maxX) camera.x = camera.maxX;
     
     // Jumping
-    if (keys.jump && player.onGround && !player.isJumping) {
+    if (keys.jump && player.onGround && !player.isJumping && !player.isDucking) {
         player.velocityY = -player.jumpPower;
         player.isJumping = true;
         player.onGround = false;
@@ -215,28 +282,127 @@ function update() {
     player.velocityY += gravity;
     player.y += player.velocityY;
     
-    // Platform collision
-    player.onGround = false;
+    // Ground collision
+    if (player.y + player.height >= currentLevel.groundY) {
+        player.y = currentLevel.groundY - player.height;
+        player.velocityY = 0;
+        player.onGround = true;
+        player.isJumping = false;
+    }
     
-    currentLevel.platforms.forEach(platform => {
-        if (checkCollision(player, platform)) {
-            // Collision from top
-            if (player.velocityY > 0 && player.y + player.height - player.velocityY <= platform.y) {
-                player.y = platform.y - player.height;
-                player.velocityY = 0;
-                player.onGround = true;
-                player.isJumping = false;
+    // Shooting
+    if (keys.shoot && currentTime - lastShootTime > shootCooldown) {
+        shoot();
+        lastShootTime = currentTime;
+    }
+    
+    // Update bullets
+    bullets = bullets.filter(bullet => {
+        bullet.x += bullet.velocityX;
+        
+        // Remove if off screen
+        if (bullet.x > camera.x + canvas.width || bullet.x < camera.x) {
+            return false;
+        }
+        
+        // Check collision with obstacles
+        for (let i = activeObstacles.length - 1; i >= 0; i--) {
+            const obstacle = activeObstacles[i];
+            if (checkCollision(bullet, obstacle)) {
+                obstacle.health--;
+                if (obstacle.health <= 0) {
+                    activeObstacles.splice(i, 1);
+                }
+                return false; // Remove bullet
+            }
+        }
+        
+        return true;
+    });
+    
+    // Spawn dynamic obstacles based on player position
+    currentLevel.dynamicSpawns.forEach((spawn, index) => {
+        const spawnKey = `${gameState.currentLevel}-${index}`;
+        const playerDistance = Math.abs(player.x - spawn.x);
+        
+        if (playerDistance < 400 && !spawnedObstacles.has(spawnKey)) {
+            spawnedObstacles.add(spawnKey);
+            
+            if (spawn.type === 'dropping') {
+                // Show warning first
+                obstacleWarnings.push({
+                    x: spawn.x,
+                    y: 400,
+                    type: 'dropping',
+                    timer: 60, // frames
+                    spawnX: spawn.x
+                });
+            } else if (spawn.type === 'popping') {
+                // Show warning first
+                obstacleWarnings.push({
+                    x: spawn.x,
+                    y: currentLevel.groundY - 20,
+                    type: 'popping',
+                    timer: 60,
+                    spawnX: spawn.x
+                });
             }
         }
     });
     
-    // Check obstacle collision
+    // Update warnings and spawn obstacles
+    obstacleWarnings = obstacleWarnings.filter(warning => {
+        warning.timer--;
+        
+        if (warning.timer <= 0) {
+            // Spawn the actual obstacle
+            if (warning.type === 'dropping') {
+                activeObstacles.push({
+                    x: warning.spawnX,
+                    y: 0,
+                    width: 40,
+                    height: 60,
+                    velocityY: 5,
+                    type: 'dropping',
+                    message: "Watch out!",
+                    health: 2
+                });
+            } else if (warning.type === 'popping') {
+                activeObstacles.push({
+                    x: warning.spawnX,
+                    y: currentLevel.groundY - 60,
+                    width: 40,
+                    height: 60,
+                    type: 'popping',
+                    message: "Surprise!",
+                    health: 2
+                });
+            }
+            return false;
+        }
+        return true;
+    });
+    
+    // Update dynamic obstacles
+    activeObstacles.forEach(obstacle => {
+        if (obstacle.type === 'dropping' && obstacle.velocityY) {
+            obstacle.y += obstacle.velocityY;
+            if (obstacle.y + obstacle.height >= currentLevel.groundY) {
+                obstacle.y = currentLevel.groundY - obstacle.height;
+                obstacle.velocityY = 0;
+            }
+        }
+    });
+    
+    // Check obstacle collision with player
     activeBubbles = [];
-    currentLevel.obstacles.forEach(obstacle => {
+    
+    for (let i = activeObstacles.length - 1; i >= 0; i--) {
+        const obstacle = activeObstacles[i];
         const distance = Math.abs((player.x + player.width/2) - (obstacle.x + obstacle.width/2));
         
-        if (distance < 100) {
-            // Show speech bubble
+        // Show speech bubble when close
+        if (distance < 150 && obstacle.message) {
             activeBubbles.push({
                 x: obstacle.x + obstacle.width/2,
                 y: obstacle.y - 40,
@@ -244,21 +410,29 @@ function update() {
             });
         }
         
+        // Check collision
         if (checkCollision(player, obstacle)) {
-            // Hit an obstacle - lose a life
+            activeObstacles.splice(i, 1);
             loseLife();
         }
-    });
+    }
     
     // Check if reached exit
     if (checkCollision(player, currentLevel.exit)) {
         levelComplete();
     }
+}
+
+function shoot() {
+    const bulletY = player.isDucking ? player.y + player.height / 2 : player.y + player.height / 2;
     
-    // Fall off the map
-    if (player.y > canvas.height) {
-        loseLife();
-    }
+    bullets.push({
+        x: player.x + player.width,
+        y: bulletY,
+        width: 10,
+        height: 5,
+        velocityX: bulletSpeed
+    });
 }
 
 function draw() {
@@ -268,57 +442,158 @@ function draw() {
     ctx.fillStyle = currentLevel.backgroundColor;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     
-    // Draw platforms
+    // Draw ground
     ctx.fillStyle = '#8B4513';
-    currentLevel.platforms.forEach(platform => {
-        ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
-        // Platform edge
-        ctx.strokeStyle = '#654321';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(platform.x, platform.y, platform.width, platform.height);
+    ctx.fillRect(0 - camera.x, currentLevel.groundY, currentLevel.width, 50);
+    
+    // Draw distance markers (every 800px = 1 screen)
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+    for (let i = 800; i < currentLevel.width; i += 800) {
+        ctx.fillRect(i - camera.x, 0, 2, canvas.height);
+    }
+    
+    // Draw warnings
+    obstacleWarnings.forEach(warning => {
+        const screenX = warning.x - camera.x;
+        
+        if (warning.type === 'dropping') {
+            // Shadow on ground
+            ctx.fillStyle = `rgba(0, 0, 0, ${0.3 + (60 - warning.timer) / 100})`;
+            ctx.beginPath();
+            ctx.ellipse(screenX + 20, currentLevel.groundY - 5, 30, 10, 0, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Flashing indicator
+            if (Math.floor(warning.timer / 10) % 2 === 0) {
+                ctx.fillStyle = 'rgba(255, 0, 0, 0.5)';
+                ctx.fillRect(screenX, warning.y, 40, 20);
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('!', screenX + 20, warning.y + 15);
+            }
+        } else if (warning.type === 'popping') {
+            // Ground cracks
+            ctx.strokeStyle = `rgba(139, 69, 19, ${0.5 + (60 - warning.timer) / 100})`;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(screenX + 10, warning.y);
+            ctx.lineTo(screenX + 15, warning.y + 10);
+            ctx.moveTo(screenX + 30, warning.y);
+            ctx.lineTo(screenX + 25, warning.y + 10);
+            ctx.stroke();
+            
+            // Flashing indicator
+            if (Math.floor(warning.timer / 10) % 2 === 0) {
+                ctx.fillStyle = 'rgba(255, 165, 0, 0.7)';
+                ctx.fillRect(screenX, warning.y - 30, 40, 20);
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('!', screenX + 20, warning.y - 15);
+            }
+        }
     });
     
     // Draw obstacles
-    currentLevel.obstacles.forEach(obstacle => {
+    activeObstacles.forEach(obstacle => {
+        const screenX = obstacle.x - camera.x;
+        
         // Body
-        ctx.fillStyle = '#e74c3c';
-        ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
+        ctx.fillStyle = obstacle.type === 'trainer' ? '#c0392b' : 
+                       obstacle.type === 'grandparent' ? '#95a5a6' : '#e74c3c';
+        ctx.fillRect(screenX, obstacle.y, obstacle.width, obstacle.height);
+        
         // Head
         ctx.fillStyle = '#f39c12';
         ctx.beginPath();
-        ctx.arc(obstacle.x + obstacle.width/2, obstacle.y - 10, 15, 0, Math.PI * 2);
+        ctx.arc(screenX + obstacle.width/2, obstacle.y - 10, 15, 0, Math.PI * 2);
         ctx.fill();
+        
         // Eyes
         ctx.fillStyle = '#000';
-        ctx.fillRect(obstacle.x + obstacle.width/2 - 7, obstacle.y - 15, 4, 4);
-        ctx.fillRect(obstacle.x + obstacle.width/2 + 3, obstacle.y - 15, 4, 4);
+        ctx.fillRect(screenX + obstacle.width/2 - 7, obstacle.y - 15, 4, 4);
+        ctx.fillRect(screenX + obstacle.width/2 + 3, obstacle.y - 15, 4, 4);
+        
+        // Health bar (if damaged)
+        if (obstacle.health < (obstacle.type === 'trainer' ? 3 : obstacle.type === 'grandparent' ? 1 : 2)) {
+            const maxHealth = obstacle.type === 'trainer' ? 3 : obstacle.type === 'grandparent' ? 1 : 2;
+            const healthWidth = 40;
+            const healthHeight = 5;
+            
+            ctx.fillStyle = '#000';
+            ctx.fillRect(screenX, obstacle.y - 30, healthWidth, healthHeight);
+            ctx.fillStyle = '#0f0';
+            ctx.fillRect(screenX, obstacle.y - 30, (obstacle.health / maxHealth) * healthWidth, healthHeight);
+        }
     });
     
-    // Draw exit (door)
+    // Draw exit
+    const exitX = currentLevel.exit.x - camera.x;
     ctx.fillStyle = '#27ae60';
-    ctx.fillRect(currentLevel.exit.x, currentLevel.exit.y, currentLevel.exit.width, currentLevel.exit.height);
+    ctx.fillRect(exitX, currentLevel.exit.y, currentLevel.exit.width, currentLevel.exit.height);
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 20px Arial';
+    ctx.font = 'bold 16px Arial';
     ctx.textAlign = 'center';
-    ctx.fillText('EXIT', currentLevel.exit.x + currentLevel.exit.width/2, currentLevel.exit.y + 40);
+    ctx.fillText('EXIT', exitX + currentLevel.exit.width/2, currentLevel.exit.y + 35);
     
     // Draw player
+    const playerScreenX = player.x - camera.x;
+    
+    // Body
     ctx.fillStyle = player.color;
-    ctx.fillRect(player.x, player.y, player.width, player.height);
-    // Player head
-    ctx.fillStyle = '#f39c12';
-    ctx.beginPath();
-    ctx.arc(player.x + player.width/2, player.y - 10, 15, 0, Math.PI * 2);
-    ctx.fill();
-    // Eyes
-    ctx.fillStyle = '#000';
-    ctx.fillRect(player.x + player.width/2 - 7, player.y - 15, 4, 4);
-    ctx.fillRect(player.x + player.width/2 + 3, player.y - 15, 4, 4);
+    ctx.fillRect(playerScreenX, player.y, player.width, player.height);
+    
+    // Head (only if not ducking completely)
+    if (!player.isDucking || player.height > 20) {
+        ctx.fillStyle = '#f39c12';
+        ctx.beginPath();
+        const headY = player.isDucking ? player.y - 5 : player.y - 10;
+        ctx.arc(playerScreenX + player.width/2, headY, 15, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Eyes
+        ctx.fillStyle = '#000';
+        ctx.fillRect(playerScreenX + player.width/2 - 7, headY - 5, 4, 4);
+        ctx.fillRect(playerScreenX + player.width/2 + 3, headY - 5, 4, 4);
+    }
+    
+    // Draw bullets
+    ctx.fillStyle = '#FFD700';
+    bullets.forEach(bullet => {
+        const bulletScreenX = bullet.x - camera.x;
+        ctx.fillRect(bulletScreenX, bullet.y, bullet.width, bullet.height);
+        // Add glow
+        ctx.fillStyle = 'rgba(255, 215, 0, 0.5)';
+        ctx.fillRect(bulletScreenX - 2, bullet.y - 1, bullet.width + 4, bullet.height + 2);
+        ctx.fillStyle = '#FFD700';
+    });
     
     // Draw speech bubbles
     activeBubbles.forEach(bubble => {
-        drawSpeechBubble(bubble.x, bubble.y, bubble.message);
+        drawSpeechBubble(bubble.x - camera.x, bubble.y, bubble.message);
     });
+    
+    // Draw progress bar
+    const progressBarWidth = 200;
+    const progressBarHeight = 20;
+    const progressBarX = canvas.width - progressBarWidth - 20;
+    const progressBarY = 10;
+    
+    const progress = player.x / currentLevel.width;
+    
+    ctx.fillStyle = '#000';
+    ctx.fillRect(progressBarX, progressBarY, progressBarWidth, progressBarHeight);
+    ctx.fillStyle = '#27ae60';
+    ctx.fillRect(progressBarX, progressBarY, progressBarWidth * progress, progressBarHeight);
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(progressBarX, progressBarY, progressBarWidth, progressBarHeight);
+    
+    ctx.fillStyle = '#fff';
+    ctx.font = '12px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('Progress', progressBarX + progressBarWidth/2, progressBarY + 15);
 }
 
 function drawSpeechBubble(x, y, message) {
@@ -331,13 +606,15 @@ function drawSpeechBubble(x, y, message) {
     const bubbleHeight = lines.length * lineHeight + padding * 2;
     const bubbleWidth = maxWidth + padding * 2;
     
-    // Bubble background
+    const bubbleX = x - bubbleWidth/2;
+    const bubbleY = y - bubbleHeight;
+    
+    // Check if bubble would be off screen
+    if (bubbleX < 10 || bubbleX + bubbleWidth > canvas.width - 10) return;
+    
     ctx.fillStyle = '#fff';
     ctx.strokeStyle = '#000';
     ctx.lineWidth = 2;
-    
-    const bubbleX = x - bubbleWidth/2;
-    const bubbleY = y - bubbleHeight;
     
     ctx.beginPath();
     ctx.roundRect(bubbleX, bubbleY, bubbleWidth, bubbleHeight, 10);
@@ -349,6 +626,7 @@ function drawSpeechBubble(x, y, message) {
     ctx.moveTo(x - 10, bubbleY + bubbleHeight);
     ctx.lineTo(x, bubbleY + bubbleHeight + 10);
     ctx.lineTo(x + 10, bubbleY + bubbleHeight);
+    ctx.closePath();
     ctx.fill();
     ctx.stroke();
     
@@ -395,7 +673,8 @@ function loseLife() {
     if (gameState.lives <= 0) {
         gameOver(false);
     } else {
-        resetPlayer();
+        // Brief invincibility - move player back
+        player.x = Math.max(50, player.x - 100);
     }
 }
 
@@ -409,11 +688,11 @@ function levelComplete() {
     
     if (gameState.currentLevel < 3) {
         document.getElementById('game-over-title').textContent = 'Level Complete!';
-        document.getElementById('game-over-message').textContent = `Great job! Ready for the next challenge?`;
+        document.getElementById('game-over-message').textContent = `You survived ${levels[gameState.currentLevel].name}! Ready for the next challenge?`;
         document.getElementById('next-level-btn').style.display = 'inline-block';
     } else {
         document.getElementById('game-over-title').textContent = 'You Win!';
-        document.getElementById('game-over-message').textContent = `You've completed all levels! Amazing!`;
+        document.getElementById('game-over-message').textContent = `You've survived all the annoying people! You're a legend!`;
         document.getElementById('next-level-btn').style.display = 'none';
     }
     
@@ -427,7 +706,7 @@ function gameOver(won) {
     document.getElementById('game-over-title').textContent = won ? 'Level Complete!' : 'Game Over!';
     document.getElementById('game-over-message').textContent = won ? 
         'Great job avoiding those annoying people!' : 
-        'Oops! Try again!';
+        'You got caught! Try again!';
     
     document.getElementById('game-container').classList.add('hidden');
     document.getElementById('game-over').classList.remove('hidden');
@@ -436,7 +715,7 @@ function gameOver(won) {
 // Next Level Button
 document.getElementById('next-level-btn').addEventListener('click', () => {
     gameState.currentLevel++;
-    gameState.lives = 3;
+    gameState.lives = 5;
     updateLivesDisplay();
     document.getElementById('level-info').textContent = `Level ${gameState.currentLevel}: ${levels[gameState.currentLevel].name}`;
     showLevelIntro(gameState.currentLevel);
@@ -446,7 +725,7 @@ document.getElementById('next-level-btn').addEventListener('click', () => {
 // Restart Button
 document.getElementById('restart-btn').addEventListener('click', () => {
     gameState.currentLevel = 1;
-    gameState.lives = 3;
+    gameState.lives = 5;
     updateLivesDisplay();
     document.getElementById('level-info').textContent = `Level 1: ${levels[1].name}`;
     showLevelIntro(1);
