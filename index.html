@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Office Space - Survival Version</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div id="game-container">
@@ -103,7 +103,7 @@
                 <h2 id="level-intro-title">Level 1: Open Office</h2>
                 <div class="level-info">
                     <p id="level-intro-time">Time: 30 seconds</p>
-                    <p id="level-intro-target">Target Score: 120</p>
+                    <p id="level-intro-target">Target Score: 150</p>
                     <p id="level-intro-enemies">Enemies: 5 Employees</p>
                 </div>
                 <button class="btn" onclick="game.startLevel()">LET'S GO!</button>
@@ -180,6 +180,44 @@
                 </div>
 
                 <button class="btn" onclick="game.restart()">PLAY AGAIN</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen">
+            <div class="gameover-content">
+                <h2>💀 GAME OVER 💀</h2>
+                <p class="gameover-message" id="gameover-message">You didn't meet the target score!</p>
+                
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-label">Your Score:</span>
+                        <span id="gameover-score">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Target Score:</span>
+                        <span id="gameover-target">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Accuracy:</span>
+                        <span id="gameover-accuracy">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Level Reached:</span>
+                        <span id="gameover-level">1</span>
+                    </div>
+                </div>
+
+                <div class="player-defeated">
+                    <div class="player-sprite">
+                        <div class="player-head"></div>
+                    </div>
+                </div>
+
+                <div class="gameover-buttons">
+                    <button class="btn" onclick="game.retryLevel()">TRY AGAIN</button>
+                    <button class="btn" style="background: #757575;" onclick="game.restart()">MAIN MENU</button>
+                </div>
             </div>
         </div>
 

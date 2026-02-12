@@ -6,7 +6,7 @@ const CONFIG = {
             name: "Open Office",
             scene: "Office",
             time: 30,
-            targetScore: 120,
+            targetScore: 150,
             enemies: 5,
             enemyTypes: ['employee'],
             background: 'bg-office'
@@ -188,7 +188,8 @@ class Game {
             hit: () => this.playSound('hit'),
             miss: () => this.playSound('miss'),
             combo: () => this.playSound('combo'),
-            victory: () => this.playSound('victory')
+            victory: () => this.playSound('victory'),
+            gameover: () => this.playSound('gameover')
         };
     }
 
@@ -680,8 +681,8 @@ class Game {
                 this.showVictory(timeBonus, accuracy);
             }
         } else {
-            // Level failed - show victory screen anyway with stats
-            this.showVictory(timeBonus, accuracy);
+            // Level failed - show game over screen
+            this.showGameOver(level.targetScore, accuracy);
         }
     }
 
@@ -696,6 +697,45 @@ class Game {
         this.showScreen('victory-screen');
         this.playMusic('victory');
         this.sounds.victory();
+    }
+
+    showGameOver(targetScore, accuracy) {
+        document.getElementById('gameover-score').textContent = this.state.score;
+        document.getElementById('gameover-target').textContent = targetScore;
+        document.getElementById('gameover-accuracy').textContent = accuracy + '%';
+        document.getElementById('gameover-level').textContent = this.state.currentLevel;
+        
+        // Update message based on how close they were
+        const scorePercentage = (this.state.score / targetScore) * 100;
+        let message = '';
+        
+        if (scorePercentage >= 90) {
+            message = 'So close! Just a bit more!';
+        } else if (scorePercentage >= 70) {
+            message = 'Good effort! Try aiming for headshots!';
+        } else if (scorePercentage >= 50) {
+            message = 'Keep practicing! You can do better!';
+        } else {
+            message = 'You didn\'t meet the target score!';
+        }
+        
+        document.getElementById('gameover-message').textContent = message;
+        
+        this.showScreen('gameover-screen');
+        this.playMusic('gameover');
+        this.sounds.gameover();
+    }
+
+    retryLevel() {
+        // Reset score and stats for retry
+        this.state.score = 0;
+        this.state.combo = 1;
+        this.state.totalShots = 0;
+        this.state.totalHits = 0;
+        this.state.activeObjects = [];
+        
+        // Restart the same level
+        this.showLevelIntro();
     }
 
     restart() {
